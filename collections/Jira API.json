@@ -1,0 +1,127 @@
+{
+  "$schema": "https://echolon.app/schemas/echo-v1.json",
+  "version": "1.0",
+  "metadata": {
+    "id": "ecb66910-d730-4176-ba47-b5a8b5740e63",
+    "name": "Jira API",
+    "createdAt": "2026-01-16T22:25:01.847Z",
+    "modifiedAt": "2026-01-18T18:13:38.798Z",
+    "workspaceId": "1768517578113-q5a45trk1",
+    "collapsed": false,
+    "order": 9
+  },
+  "settings": {
+    "auth": {
+      "type": "basic",
+      "basic": {
+        "username": "test+jira@toralarm.com",
+        "password": ""
+      }
+    }
+  },
+  "environments": [],
+  "openapi": {
+    "info": {
+      "_postman_id": "6aeec43c-cb34-42e5-8088-0897dc541057",
+      "name": "Jira API",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "_exporter_id": "1606792"
+    }
+  },
+  "specSource": {
+    "type": "file",
+    "format": "postman",
+    "syncFrequencyMins": 0
+  },
+  "requests": [
+    {
+      "id": "2c567a72-d461-4f1b-a236-5ea2ec282394",
+      "name": "Create Issue",
+      "description": "[https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/)\n\n[https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-post](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-post)",
+      "method": "POST",
+      "url": "https://toralarm.atlassian.net/rest/api/3/issue/",
+      "headers": [],
+      "queryParams": [],
+      "pathParams": [],
+      "body": {
+        "type": "json",
+        "content": "{\n    \"fields\": {\n        \"assignee\": {\n      \"id\": \"70121:7b140c32-fc59-4d9b-91a2-43635921540a\"\n    },\n      \"reporter\": {\n      \"id\": \"70121:7b140c32-fc59-4d9b-91a2-43635921540a\"\n    },\n         \"labels\": [\n          \"2024-16\"\n        ],\n       \"project\":\n       {\n          \"id\": \"10006\"\n       },\n       \"customfield_10052\": \"https://admin.toralarm.cc/push/competitions/44/rounds/415/matches/30580519\",\n       \"customfield_10053\": {\n      \"value\": \"SLOW\"\n       },\n       \"customfield_10056\":\"Bundesliga - 35\",\n       \"summary\": \"TEST_2\",\n      \"description\": {\n      \"content\": [\n        {\n          \"content\": [\n            {\n              \"text\": \"Test\",\n              \"type\": \"text\"\n            }\n          ],\n          \"type\": \"paragraph\"\n        },\n        {\n          \"content\": [\n            {\n              \"text\": \"Test 2\",\n              \"type\": \"text\"\n            }\n          ],\n          \"type\": \"paragraph\"\n        }\n      ],\n      \"type\": \"doc\",\n      \"version\": 1\n    },\n       \"issuetype\": {\n          \"id\": \"10004\"\n       },\n       \"statusCategory\": {\n          \"id\": \"10066\"\n       }\n   }\n}"
+      },
+      "auth": {
+        "type": "basic",
+        "basic": {
+          "username": "XXXX",
+          "password": "XYZ"
+        }
+      },
+      "scripts": {
+        "pre": "",
+        "post": ""
+      }
+    },
+    {
+      "id": "794caf4c-ef31-4078-96ea-4f9be789f0bf",
+      "name": "Bulk Create Issue",
+      "description": "[https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/)\n\n[https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-post](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-post)",
+      "method": "POST",
+      "url": "https://toralarm.atlassian.net/rest/api/3/issue/bulk",
+      "headers": [],
+      "queryParams": [],
+      "pathParams": [],
+      "body": {
+        "type": "json",
+        "content": "{\n    \"issueUpdates\": [\n        {\n            \"transition\": {\n                \"id\": \"51\"\n            },\n            \"fields\": {\n                \"assignee\": {\n                    \"id\": \"70121:7b140c32-fc59-4d9b-91a2-43635921540a\"\n                },\n                \"reporter\": {\n                    \"id\": \"70121:7b140c32-fc59-4d9b-91a2-43635921540a\"\n                },\n                \"labels\": [\n                    \"2024-16\"\n                ],\n                \"project\": {\n                    \"id\": \"10006\"\n                },\n                \"customfield_10052\": \"https://admin.toralarm.cc/push/competitions/44/rounds/415/matches/30580519\",\n                \"customfield_10053\": {\n                    \"value\": \"SLOW\"\n                },\n                \"customfield_10056\": \"Bundesliga - 35\",\n                \"summary\": \"TEST_2\",\n                \"description\": {\n                    \"content\": [\n                        {\n                            \"content\": [\n                                {\n                                    \"text\": \"Test\",\n                                    \"type\": \"text\"\n                                }\n                            ],\n                            \"type\": \"paragraph\"\n                        },\n                        {\n                            \"content\": [\n                                {\n                                    \"text\": \"Test 2\",\n                                    \"type\": \"text\"\n                                }\n                            ],\n                            \"type\": \"paragraph\"\n                        }\n                    ],\n                    \"type\": \"doc\",\n                    \"version\": 1\n                },\n                \"issuetype\": {\n                    \"id\": \"10004\"\n                }\n            }\n        }\n    ]\n}"
+      },
+      "auth": {
+        "type": "none"
+      },
+      "scripts": {
+        "pre": "",
+        "post": ""
+      }
+    },
+    {
+      "id": "e09705cc-7f94-4a3b-8e21-a77f9cbdc00c",
+      "name": "Change Status",
+      "description": "[https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/)\n\n[https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-post](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-post)",
+      "method": "POST",
+      "url": "https://toralarm.atlassian.net/rest/api/3/issue/BB-30/transitions",
+      "headers": [],
+      "queryParams": [],
+      "pathParams": [],
+      "body": {
+        "type": "json",
+        "content": "{\n    \"transition\": {\n    \"id\": \"51\"\n  }\n}"
+      },
+      "auth": {
+        "type": "none"
+      },
+      "scripts": {
+        "pre": "",
+        "post": ""
+      }
+    },
+    {
+      "id": "a866e127-ad5a-4411-9dce-e1304e4a6745",
+      "name": "Get Projects",
+      "description": "[https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/)\n\n[https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-post](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-post)",
+      "method": "GET",
+      "url": "https://toralarm.atlassian.net/rest/api/3/project",
+      "headers": [],
+      "queryParams": [],
+      "pathParams": [],
+      "body": {
+        "type": "none",
+        "content": ""
+      },
+      "auth": {
+        "type": "none"
+      },
+      "scripts": {
+        "pre": "",
+        "post": ""
+      }
+    }
+  ],
+  "folders": []
+}

@@ -1,0 +1,3 @@
+# Internal Echolon data is excluded from git by default
+*
+!.gitignore

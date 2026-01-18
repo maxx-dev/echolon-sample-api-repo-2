@@ -1,0 +1,14 @@
+# Echolon workspace gitignore
+# OS files
+.DS_Store
+Thumbs.db
+
+# Mocking data (usually not version controlled)
+mocking/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Node modules if any
+node_modules/

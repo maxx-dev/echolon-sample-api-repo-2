@@ -1,0 +1,2444 @@
+{
+  "$schema": "https://echolon.app/schemas/echo-v1.json",
+  "version": "1.0",
+  "metadata": {
+    "id": "fe6a2ced-f7c0-42d3-8b20-98a01aea15d2",
+    "name": "TA Server Opta Parser DEV",
+    "createdAt": "2026-01-16T07:26:09.741Z",
+    "modifiedAt": "2026-01-18T18:05:46.883Z",
+    "workspaceId": "1768517578113-q5a45trk1",
+    "collapsed": true,
+    "order": 3
+  },
+  "settings": {},
+  "environments": [],
+  "openapi": {
+    "components": {
+      "schemas": {
+        "CompetitionInfo": {
+          "additionalProperties": false,
+          "properties": {
+            "guid": {
+              "type": "string"
+            },
+            "id": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "guid",
+            "id"
+          ],
+          "type": "object"
+        },
+        "Connection": {
+          "additionalProperties": false,
+          "properties": {
+            "contestant1": {
+              "type": "string"
+            },
+            "contestant2": {
+              "type": "string"
+            },
+            "ma1dp": {
+              "$ref": "#/components/schemas/ValueMA1DP"
+            },
+            "match_guid": {
+              "type": "string"
+            },
+            "sdapi": {
+              "$ref": "#/components/schemas/ValueSDAPI"
+            }
+          },
+          "required": [
+            "match_guid",
+            "contestant1",
+            "contestant2",
+            "ma1dp",
+            "sdapi"
+          ],
+          "type": "object"
+        },
+        "ConnectionsResponseBody": {
+          "additionalProperties": false,
+          "properties": {
+            "$schema": {
+              "description": "A URL to the JSON Schema for this object.",
+              "examples": [
+                "https://example.com/schemas/ConnectionsResponseBody.json"
+              ],
+              "format": "uri",
+              "readOnly": true,
+              "type": "string"
+            },
+            "Connections": {
+              "items": {
+                "$ref": "#/components/schemas/Connection"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "Connections"
+          ],
+          "type": "object"
+        },
+        "ErrorDetail": {
+          "additionalProperties": false,
+          "properties": {
+            "location": {
+              "description": "Where the error occurred, e.g. 'body.items[3].tags' or 'path.thing-id'",
+              "type": "string"
+            },
+            "message": {
+              "description": "Error message text",
+              "type": "string"
+            },
+            "value": {
+              "description": "The value at the given location"
+            }
+          },
+          "type": "object"
+        },
+        "ErrorModel": {
+          "additionalProperties": false,
+          "properties": {
+            "$schema": {
+              "description": "A URL to the JSON Schema for this object.",
+              "examples": [
+                "https://example.com/schemas/ErrorModel.json"
+              ],
+              "format": "uri",
+              "readOnly": true,
+              "type": "string"
+            },
+            "detail": {
+              "description": "A human-readable explanation specific to this occurrence of the problem.",
+              "examples": [
+                "Property foo is required but is missing."
+              ],
+              "type": "string"
+            },
+            "errors": {
+              "description": "Optional list of individual error details",
+              "items": {
+                "$ref": "#/components/schemas/ErrorDetail"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "instance": {
+              "description": "A URI reference that identifies the specific occurrence of the problem.",
+              "examples": [
+                "https://example.com/error-log/abc123"
+              ],
+              "format": "uri",
+              "type": "string"
+            },
+            "status": {
+              "description": "HTTP status code",
+              "examples": [
+                400
+              ],
+              "format": "int64",
+              "type": "integer"
+            },
+            "title": {
+              "description": "A short, human-readable summary of the problem type. This value should not change between occurrences of the error.",
+              "examples": [
+                "Bad Request"
+              ],
+              "type": "string"
+            },
+            "type": {
+              "default": "about:blank",
+              "description": "A URI reference to human-readable documentation for the error.",
+              "examples": [
+                "https://example.com/errors/example"
+              ],
+              "format": "uri",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "FormattedTime": {
+          "additionalProperties": false,
+          "type": "object"
+        },
+        "InputBody": {
+          "additionalProperties": false,
+          "properties": {
+            "$schema": {
+              "description": "A URL to the JSON Schema for this object.",
+              "examples": [
+                "https://example.com/schemas/InputBody.json"
+              ],
+              "format": "uri",
+              "readOnly": true,
+              "type": "string"
+            },
+            "competitions": {
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "last_update": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "teams": {
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "years_back": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "last_update",
+            "competitions",
+            "teams",
+            "years_back"
+          ],
+          "type": "object"
+        },
+        "InputWithJobGUIDBody": {
+          "additionalProperties": false,
+          "properties": {
+            "$schema": {
+              "description": "A URL to the JSON Schema for this object.",
+              "examples": [
+                "https://example.com/schemas/InputWithJobGUIDBody.json"
+              ],
+              "format": "uri",
+              "readOnly": true,
+              "type": "string"
+            },
+            "competitions": {
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "last_update": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "teams": {
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "years_back": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "last_update",
+            "competitions",
+            "teams",
+            "years_back"
+          ],
+          "type": "object"
+        },
+        "Item": {
+          "additionalProperties": false,
+          "properties": {
+            "match_guid": {
+              "type": "string"
+            },
+            "match_id": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "match_id",
+            "match_guid"
+          ],
+          "type": "object"
+        },
+        "JobInfo": {
+          "additionalProperties": false,
+          "properties": {
+            "last_run": {
+              "$ref": "#/components/schemas/FormattedTime"
+            },
+            "name": {
+              "type": "string"
+            },
+            "next_run": {
+              "$ref": "#/components/schemas/FormattedTime"
+            },
+            "tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "uuid": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "uuid",
+            "name",
+            "next_run",
+            "last_run",
+            "tags"
+          ],
+          "type": "object"
+        },
+        "LineupInputBody": {
+          "additionalProperties": false,
+          "properties": {
+            "$schema": {
+              "description": "A URL to the JSON Schema for this object.",
+              "examples": [
+                "https://example.com/schemas/LineupInputBody.json"
+              ],
+              "format": "uri",
+              "readOnly": true,
+              "type": "string"
+            },
+            "matches": {
+              "items": {
+                "$ref": "#/components/schemas/LineupMatchInput"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "matches"
+          ],
+          "type": "object"
+        },
+        "LineupMatchInput": {
+          "additionalProperties": false,
+          "properties": {
+            "match_guid": {
+              "type": "string"
+            },
+            "match_id": {
+              "format": "int64",
+              "type": "integer"
+            },
+            "team1_id": {
+              "format": "int64",
+              "type": "integer"
+            },
+            "team2_id": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "match_id",
+            "match_guid",
+            "team1_id",
+            "team2_id"
+          ],
+          "type": "object"
+        },
+        "LineupOutputBody": {
+          "additionalProperties": false,
+          "properties": {
+            "$schema": {
+              "description": "A URL to the JSON Schema for this object.",
+              "examples": [
+                "https://example.com/schemas/LineupOutputBody.json"
+              ],
+              "format": "uri",
+              "readOnly": true,
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "ListJobsResult": {
+          "additionalProperties": false,
+          "properties": {
+            "$schema": {
+              "description": "A URL to the JSON Schema for this object.",
+              "examples": [
+                "https://example.com/schemas/ListJobsResult.json"
+              ],
+              "format": "uri",
+              "readOnly": true,
+              "type": "string"
+            },
+            "error": {
+              "items": {
+                "$ref": "#/components/schemas/JobInfo"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "scheduled": {
+              "items": {
+                "$ref": "#/components/schemas/JobInfo"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "scheduled",
+            "error"
+          ],
+          "type": "object"
+        },
+        "MatchFilters": {
+          "additionalProperties": false,
+          "properties": {
+            "$schema": {
+              "description": "A URL to the JSON Schema for this object.",
+              "examples": [
+                "https://example.com/schemas/MatchFilters.json"
+              ],
+              "format": "uri",
+              "readOnly": true,
+              "type": "string"
+            },
+            "from": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "last_sync": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "match_guids": {
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "tournament_guids": {
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "until": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "OutputBody": {
+          "additionalProperties": false,
+          "properties": {
+            "$schema": {
+              "description": "A URL to the JSON Schema for this object.",
+              "examples": [
+                "https://example.com/schemas/OutputBody.json"
+              ],
+              "format": "uri",
+              "readOnly": true,
+              "type": "string"
+            },
+            "job_guid": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "ReturnInfoData": {
+          "additionalProperties": false,
+          "properties": {
+            "$schema": {
+              "description": "A URL to the JSON Schema for this object.",
+              "examples": [
+                "https://example.com/schemas/ReturnInfoData.json"
+              ],
+              "format": "uri",
+              "readOnly": true,
+              "type": "string"
+            },
+            "author": {
+              "type": "string"
+            },
+            "branch": {
+              "type": "string"
+            },
+            "build_time": {
+              "type": "string"
+            },
+            "commit": {
+              "type": "string"
+            },
+            "git_repo": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "version",
+            "build_time",
+            "git_repo",
+            "commit",
+            "branch",
+            "author"
+          ],
+          "type": "object"
+        },
+        "Rounds_input_body": {
+          "additionalProperties": false,
+          "properties": {
+            "$schema": {
+              "description": "A URL to the JSON Schema for this object.",
+              "examples": [
+                "https://example.com/schemas/Rounds_input_body.json"
+              ],
+              "format": "uri",
+              "readOnly": true,
+              "type": "string"
+            },
+            "competitions": {
+              "items": {
+                "$ref": "#/components/schemas/CompetitionInfo"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "competitions"
+          ],
+          "type": "object"
+        },
+        "Sdapi-list": {
+          "additionalProperties": false,
+          "properties": {
+            "$schema": {
+              "description": "A URL to the JSON Schema for this object.",
+              "examples": [
+                "https://example.com/schemas/Sdapi-list.json"
+              ],
+              "format": "uri",
+              "readOnly": true,
+              "type": "string"
+            },
+            "sdapi-list": {}
+          },
+          "required": [
+            "sdapi-list"
+          ],
+          "type": "object"
+        },
+        "StatsInputBody": {
+          "additionalProperties": false,
+          "properties": {
+            "$schema": {
+              "description": "A URL to the JSON Schema for this object.",
+              "examples": [
+                "https://example.com/schemas/StatsInputBody.json"
+              ],
+              "format": "uri",
+              "readOnly": true,
+              "type": "string"
+            },
+            "matches": {
+              "items": {
+                "$ref": "#/components/schemas/Item"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "matches"
+          ],
+          "type": "object"
+        },
+        "StatsOutputBody": {
+          "additionalProperties": false,
+          "properties": {
+            "$schema": {
+              "description": "A URL to the JSON Schema for this object.",
+              "examples": [
+                "https://example.com/schemas/StatsOutputBody.json"
+              ],
+              "format": "uri",
+              "readOnly": true,
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "SwitchFeedInputBody": {
+          "additionalProperties": false,
+          "properties": {
+            "$schema": {
+              "description": "A URL to the JSON Schema for this object.",
+              "examples": [
+                "https://example.com/schemas/SwitchFeedInputBody.json"
+              ],
+              "format": "uri",
+              "readOnly": true,
+              "type": "string"
+            },
+            "data_provider_match_guid": {
+              "type": "string"
+            },
+            "feed": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "data_provider_match_guid",
+            "feed"
+          ],
+          "type": "object"
+        },
+        "SyncRequest": {
+          "additionalProperties": false,
+          "properties": {
+            "$schema": {
+              "description": "A URL to the JSON Schema for this object.",
+              "examples": [
+                "https://example.com/schemas/SyncRequest.json"
+              ],
+              "format": "uri",
+              "readOnly": true,
+              "type": "string"
+            },
+            "last_updated_at": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "tournament_guids": {
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "last_updated_at",
+            "tournament_guids"
+          ],
+          "type": "object"
+        },
+        "ValueMA1DP": {
+          "additionalProperties": false,
+          "type": "object"
+        },
+        "ValueSDAPI": {
+          "additionalProperties": false,
+          "type": "object"
+        }
+      },
+      "securitySchemes": {
+        "bearer": {
+          "bearerFormat": "JWT",
+          "scheme": "bearer",
+          "type": "http"
+        }
+      }
+    },
+    "info": {
+      "title": "TA Server Opta Parser",
+      "version": "qc-30bad1f233fe680ba77430e2b26c86374def6097"
+    },
+    "openapi": "3.1.0",
+    "paths": {
+      "/api/v1/cronjobs": {
+        "get": {
+          "description": "Returns a list of all scheduled cron jobs and their next and last run times",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ListJobsResult"
+                  }
+                }
+              },
+              "description": "OK"
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "List all scheduled cron jobs",
+          "tags": [
+            "Cronjob"
+          ]
+        }
+      },
+      "/api/v1/cronjobs/{id}": {
+        "post": {
+          "description": "Runs a cron job immediately using its job id",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "id",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "204": {
+              "description": "No Content"
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "Run a cron job",
+          "tags": [
+            "Cronjob"
+          ]
+        }
+      },
+      "/api/v1/feeds/connections": {
+        "get": {
+          "description": "Provides detailed debug information about currently active MA1DP (WebSocket) and SDAPI (HTTP polling) connections.",
+          "operationId": "get-active-connections",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ConnectionsResponseBody"
+                  }
+                }
+              },
+              "description": "OK"
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "Get active connections",
+          "tags": [
+            "Debug"
+          ]
+        }
+      },
+      "/api/v1/match/{match-guid}/logs/{folder}": {
+        "get": {
+          "description": "Return the log file for a specific match and log type. Falls back to S3 if not found locally.",
+          "operationId": "get-match-logs",
+          "parameters": [
+            {
+              "description": "Opta's data provider match guid",
+              "in": "path",
+              "name": "match-guid",
+              "required": true,
+              "schema": {
+                "description": "Opta's data provider match guid",
+                "type": "string"
+              }
+            },
+            {
+              "description": "The log folder type",
+              "example": "ma1dp",
+              "in": "path",
+              "name": "folder",
+              "required": true,
+              "schema": {
+                "description": "The log folder type",
+                "enum": [
+                  "ma1dp",
+                  "lineup",
+                  "stats",
+                  "sdapi",
+                  "postmatch"
+                ],
+                "examples": [
+                  "ma1dp"
+                ],
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "contentEncoding": "base64",
+                    "type": "string"
+                  }
+                }
+              },
+              "description": "OK",
+              "headers": {
+                "Content-Encoding": {
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                "Content-Type": {
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "Get match logs by type",
+          "tags": [
+            "Logs"
+          ]
+        }
+      },
+      "/api/v1/opta/sdapi/{match_guid}": {
+        "get": {
+          "operationId": "get-sdapi-by-match-guid",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "match_guid",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Sdapi-list"
+                  }
+                }
+              },
+              "description": "OK"
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "Get SDAPI data from opta by match GUID, used by admin tool",
+          "tags": [
+            "List"
+          ]
+        }
+      },
+      "/api/v1/scheduler/feed-switch": {
+        "post": {
+          "operationId": "feed-switch",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwitchFeedInputBody"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "204": {
+              "description": "No Content"
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "Switch feed",
+          "tags": [
+            "Scheduler"
+          ]
+        }
+      },
+      "/api/v1/scheduler/match/{match-guid}/feed/{feed-type}/reconnect": {
+        "post": {
+          "description": "Performs a reconnect for an existing feed",
+          "operationId": "feed-reconnect",
+          "parameters": [
+            {
+              "description": "Opta's data provider match guid",
+              "in": "path",
+              "name": "match-guid",
+              "required": true,
+              "schema": {
+                "description": "Opta's data provider match guid",
+                "type": "string"
+              }
+            },
+            {
+              "description": "Feed types: ma1dp (fast-feed) or sdapi (slow-feed)",
+              "in": "path",
+              "name": "feed-type",
+              "required": true,
+              "schema": {
+                "description": "Feed types: ma1dp (fast-feed) or sdapi (slow-feed)",
+                "enum": [
+                  "ma1dp",
+                  "sdapi"
+                ],
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "204": {
+              "description": "No Content"
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "Reconnect feed",
+          "tags": [
+            "Scheduler"
+          ]
+        }
+      },
+      "/api/v1/sync/combined": {
+        "post": {
+          "description": "Triggers an asynchronous background task to synchronize combined match data\n(fixtures, post-match results) using automatically generated job GUID. The task processes\nmatch filters and updates relevant data sources. Returns a 202 Accepted response\nwith the generated job GUID for tracking. Ideal for programmatic calls where job tracking\nis needed but no specific GUID is provided.",
+          "operationId": "sync-combined-auto-guid",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchFilters"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "202": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/OutputBody"
+                  }
+                }
+              },
+              "description": "Accepted"
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "Initiate combined sync for data with auto-generated job GUID",
+          "tags": [
+            "Sync"
+          ]
+        }
+      },
+      "/api/v1/sync/combined/{job-guid}": {
+        "post": {
+          "description": "Triggers an asynchronous background task to synchronize combined match data\n(fixtures and post-match results) for the provided job GUID. The task processes\nmatch filters and updates relevant data sources. Returns a 202 Accepted response\nwith the job GUID for tracking. Use the job GUID to monitor progress via other endpoints.",
+          "operationId": "sync-combined",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "job-guid",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchFilters"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "202": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/OutputBody"
+                  }
+                }
+              },
+              "description": "Accepted"
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "Initiate combined sync for match data with specified job GUID",
+          "tags": [
+            "Sync"
+          ]
+        }
+      },
+      "/api/v1/sync/fixtures": {
+        "post": {
+          "description": "Starts a background task that syncs match fixture information pre-match, generating a job GUID automatically",
+          "operationId": "sync-fixtures-auto-guid",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchFilters"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "202": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/OutputBody"
+                  }
+                }
+              },
+              "description": "Accepted"
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "Sync fixtures (generates job GUID)",
+          "tags": [
+            "Sync"
+          ]
+        }
+      },
+      "/api/v1/sync/fixtures/{job-guid}": {
+        "post": {
+          "description": "Starts a background task that syncs match fixture information pre-match",
+          "operationId": "sync-fixtures",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "job-guid",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchFilters"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "202": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/OutputBody"
+                  }
+                }
+              },
+              "description": "Accepted"
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "Sync fixtures",
+          "tags": [
+            "Sync"
+          ]
+        }
+      },
+      "/api/v1/sync/lineup": {
+        "post": {
+          "description": "Starts a background task that syncs lineup",
+          "operationId": "sync-lineup",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LineupInputBody"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "202": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/LineupOutputBody"
+                  }
+                }
+              },
+              "description": "Accepted"
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "Sync lineup",
+          "tags": [
+            "Sync"
+          ]
+        }
+      },
+      "/api/v1/sync/postmatch": {
+        "post": {
+          "description": "Starts a background task that syncs match information post-match, generating a job GUID automatically",
+          "operationId": "sync-postmatch-auto-guid",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchFilters"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "202": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/OutputBody"
+                  }
+                }
+              },
+              "description": "Accepted"
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "Sync post match results (generates job GUID)",
+          "tags": [
+            "Sync"
+          ]
+        }
+      },
+      "/api/v1/sync/postmatch/{job-guid}": {
+        "post": {
+          "description": "Starts a background task that syncs match results post-match",
+          "operationId": "sync-postmatch",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "job-guid",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchFilters"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "202": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/OutputBody"
+                  }
+                }
+              },
+              "description": "Accepted"
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "Sync post match results",
+          "tags": [
+            "Sync"
+          ]
+        }
+      },
+      "/api/v1/sync/rounds": {
+        "post": {
+          "description": "Starts a background task that syncs rounds, generating a job GUID automatically",
+          "operationId": "sync-rounds-auto-guid",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Rounds_input_body"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "202": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/OutputBody"
+                  }
+                }
+              },
+              "description": "Accepted"
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "Sync rounds (generates job GUID)",
+          "tags": [
+            "Sync"
+          ]
+        }
+      },
+      "/api/v1/sync/rounds/{job-guid}": {
+        "post": {
+          "description": "Starts a background task that syncs rounds",
+          "operationId": "sync-rounds",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "job-guid",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Rounds_input_body"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "202": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/OutputBody"
+                  }
+                }
+              },
+              "description": "Accepted"
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "Sync rounds",
+          "tags": [
+            "Sync"
+          ]
+        }
+      },
+      "/api/v1/sync/squads": {
+        "post": {
+          "description": "Starts a background task that syncs squads, generating a job GUID automatically",
+          "operationId": "sync-squads-auto-guid",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InputBody"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "202": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/OutputBody"
+                  }
+                }
+              },
+              "description": "Accepted"
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "Sync squads (generates job GUID)",
+          "tags": [
+            "Sync"
+          ]
+        }
+      },
+      "/api/v1/sync/squads/{job-guid}": {
+        "post": {
+          "description": "Starts a background task that syncs squads",
+          "operationId": "sync-squads",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "job-guid",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InputWithJobGUIDBody"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "202": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/OutputBody"
+                  }
+                }
+              },
+              "description": "Accepted"
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "Sync squads",
+          "tags": [
+            "Sync"
+          ]
+        }
+      },
+      "/api/v1/sync/stats": {
+        "post": {
+          "description": "Starts a background task that syncs stats",
+          "operationId": "sync-stats",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatsInputBody"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "202": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/StatsOutputBody"
+                  }
+                }
+              },
+              "description": "Accepted"
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "Sync stats",
+          "tags": [
+            "Sync"
+          ]
+        }
+      },
+      "/api/v1/sync/venues": {
+        "post": {
+          "operationId": "sync-venues",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SyncRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "204": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/OutputBody"
+                  }
+                }
+              },
+              "description": "No Content"
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "Sync venues",
+          "tags": [
+            "Venues"
+          ]
+        }
+      },
+      "/api/v1/sync/venues/{job-guid}": {
+        "post": {
+          "operationId": "sync-venues-by-job-guid",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "job-guid",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SyncRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "204": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/OutputBody"
+                  }
+                }
+              },
+              "description": "No Content"
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "Sync venues by job GUID",
+          "tags": [
+            "Venues"
+          ]
+        }
+      },
+      "/health": {
+        "get": {
+          "operationId": "get-health",
+          "responses": {
+            "204": {
+              "description": "No Content"
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "Get a 200 if server is up and running",
+          "tags": [
+            "Other"
+          ]
+        }
+      },
+      "/version": {
+        "get": {
+          "operationId": "get-version",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ReturnInfoData"
+                  }
+                }
+              },
+              "description": "OK"
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "Get version information",
+          "tags": [
+            "Other"
+          ]
+        }
+      }
+    }
+  },
+  "specSource": {
+    "type": "url",
+    "format": "openapi",
+    "url": "https://opta-new.toralarm.dev/openapi.json",
+    "syncFrequencyMins": 30,
+    "lastSyncedAt": 1768759546068
+  },
+  "requests": [],
+  "folders": [
+    {
+      "id": "f61db63e-78e7-4a31-b576-9deeca382d60",
+      "name": "Cronjob",
+      "requests": [
+        {
+          "id": "bec32626-8bcb-432d-93c6-e00043cad3fd",
+          "name": "List all scheduled cron jobs",
+          "method": "GET",
+          "url": "{{baseUrl}}/api/v1/cronjobs",
+          "headers": [],
+          "queryParams": [],
+          "pathParams": [],
+          "body": {
+            "type": "none",
+            "content": ""
+          },
+          "auth": {
+            "type": "none"
+          },
+          "scripts": {
+            "pre": "",
+            "post": ""
+          }
+        },
+        {
+          "id": "a6ef017c-cce8-4e2a-a30e-113257a9825c",
+          "name": "Run a cron job",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/v1/cronjobs/{id}",
+          "headers": [],
+          "queryParams": [],
+          "pathParams": [
+            {
+              "id": "f8dc7840-e989-4a98-a5f3-3e5852fb1416",
+              "key": "id",
+              "value": "",
+              "description": "string *required",
+              "enabled": true
+            }
+          ],
+          "body": {
+            "type": "none",
+            "content": ""
+          },
+          "auth": {
+            "type": "none"
+          },
+          "scripts": {
+            "pre": "",
+            "post": ""
+          }
+        }
+      ],
+      "folders": [],
+      "collapsed": true
+    },
+    {
+      "id": "658181bb-d0db-40f6-a31d-159f25501728",
+      "name": "Debug",
+      "requests": [
+        {
+          "id": "8a38bf78-0137-4059-a1c3-7dd43f1afa5f",
+          "name": "Get active connections",
+          "method": "GET",
+          "url": "{{baseUrl}}/api/v1/feeds/connections",
+          "headers": [],
+          "queryParams": [],
+          "pathParams": [],
+          "body": {
+            "type": "none",
+            "content": ""
+          },
+          "auth": {
+            "type": "none"
+          },
+          "scripts": {
+            "pre": "",
+            "post": ""
+          }
+        }
+      ],
+      "folders": [],
+      "collapsed": true
+    },
+    {
+      "id": "ecb2717a-fe70-43c2-b9cc-bf8e7e4e2a71",
+      "name": "List",
+      "requests": [
+        {
+          "id": "d703381a-1b75-41d6-a12a-889e528ed299",
+          "name": "Get SDAPI data from opta by match GUID, used by admin tool",
+          "method": "GET",
+          "url": "{{baseUrl}}/api/v1/opta/sdapi/{match_guid}",
+          "headers": [],
+          "queryParams": [],
+          "pathParams": [
+            {
+              "id": "7568f8ce-06ae-421c-ad71-6ed6491057cc",
+              "key": "match_guid",
+              "value": "",
+              "description": "string *required",
+              "enabled": true
+            }
+          ],
+          "body": {
+            "type": "none",
+            "content": ""
+          },
+          "auth": {
+            "type": "none"
+          },
+          "scripts": {
+            "pre": "",
+            "post": ""
+          }
+        }
+      ],
+      "folders": [],
+      "collapsed": true
+    },
+    {
+      "id": "e2e4f458-86c3-4cbf-a2b3-47efbb2b41dd",
+      "name": "Logs",
+      "requests": [
+        {
+          "id": "a1334e52-9131-4cd0-a28e-e609a62a988b",
+          "name": "Get match logs by type",
+          "method": "GET",
+          "url": "{{baseUrl}}/api/v1/match/{match-guid}/logs/{folder}",
+          "headers": [],
+          "queryParams": [],
+          "pathParams": [
+            {
+              "id": "bcd53296-4fd3-4765-96df-7b199090bcb5",
+              "key": "match-guid",
+              "value": "",
+              "description": "Opta's data provider match guid",
+              "enabled": true
+            },
+            {
+              "id": "9ceac707-c16d-498d-b82f-d05f3cb254fd",
+              "key": "folder",
+              "value": "ma1dp",
+              "description": "The log folder type",
+              "enabled": true
+            }
+          ],
+          "body": {
+            "type": "none",
+            "content": ""
+          },
+          "auth": {
+            "type": "none"
+          },
+          "scripts": {
+            "pre": "",
+            "post": ""
+          }
+        }
+      ],
+      "folders": [],
+      "collapsed": true
+    },
+    {
+      "id": "550e5f50-4e27-4f26-acdc-a0c4f032fcf8",
+      "name": "Other",
+      "requests": [
+        {
+          "id": "21ba8758-c07e-40b5-a8b2-f01ce20f2632",
+          "name": "Get a 200 if server is up and running",
+          "method": "GET",
+          "url": "{{baseUrl}}/health",
+          "headers": [],
+          "queryParams": [],
+          "pathParams": [],
+          "body": {
+            "type": "none",
+            "content": ""
+          },
+          "auth": {
+            "type": "none"
+          },
+          "scripts": {
+            "pre": "",
+            "post": ""
+          }
+        },
+        {
+          "id": "6fb98c6f-1a56-4587-88c0-0641c8648f71",
+          "name": "Get version information",
+          "method": "GET",
+          "url": "{{baseUrl}}/version",
+          "headers": [],
+          "queryParams": [],
+          "pathParams": [],
+          "body": {
+            "type": "none",
+            "content": ""
+          },
+          "auth": {
+            "type": "none"
+          },
+          "scripts": {
+            "pre": "",
+            "post": ""
+          }
+        }
+      ],
+      "folders": [],
+      "collapsed": true
+    },
+    {
+      "id": "2bde8a10-e1c6-4faf-9ae6-8194e4e2a7fe",
+      "name": "Scheduler",
+      "requests": [
+        {
+          "id": "8138f8c7-dd02-4824-98b5-35fa6998a404",
+          "name": "Switch feed",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/v1/scheduler/feed-switch",
+          "headers": [
+            {
+              "id": "3f6914f7-c16c-4a28-babb-11e23843e5fc",
+              "key": "Content-Type",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "queryParams": [],
+          "pathParams": [],
+          "body": {
+            "type": "json",
+            "content": "{\n  \"$schema\": \"https://example.com\",\n  \"data_provider_match_guid\": \"string\",\n  \"feed\": \"string\"\n}"
+          },
+          "auth": {
+            "type": "none"
+          },
+          "scripts": {
+            "pre": "",
+            "post": ""
+          }
+        },
+        {
+          "id": "63df4a23-5bb3-4ab1-8b7d-270c5d9265e2",
+          "name": "Reconnect feed",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/v1/scheduler/match/{match-guid}/feed/{feed-type}/reconnect",
+          "headers": [],
+          "queryParams": [],
+          "pathParams": [
+            {
+              "id": "89f1c9e0-732b-467e-919f-e26ef1396870",
+              "key": "match-guid",
+              "value": "",
+              "description": "Opta's data provider match guid",
+              "enabled": true
+            },
+            {
+              "id": "399ad64b-0f3b-40a8-8c47-2bb959bfe097",
+              "key": "feed-type",
+              "value": "ma1dp",
+              "description": "Feed types: ma1dp (fast-feed) or sdapi (slow-feed)",
+              "enabled": true
+            }
+          ],
+          "body": {
+            "type": "none",
+            "content": ""
+          },
+          "auth": {
+            "type": "none"
+          },
+          "scripts": {
+            "pre": "",
+            "post": ""
+          }
+        }
+      ],
+      "folders": [],
+      "collapsed": true
+    },
+    {
+      "id": "f174bd02-905b-482b-a423-184a3c372d4d",
+      "name": "Sync",
+      "requests": [
+        {
+          "id": "0a593c1d-1acd-4573-8786-875899dcbc57",
+          "name": "Initiate combined sync for data with auto-generated job GUID",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/v1/sync/combined",
+          "headers": [
+            {
+              "id": "9eaaee04-4f3b-4e19-b38f-ee1f7ad3c551",
+              "key": "Content-Type",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "queryParams": [],
+          "pathParams": [],
+          "body": {
+            "type": "json",
+            "content": "{\n  \"$schema\": \"https://example.com\",\n  \"from\": \"2026-01-16T07:26:09.741Z\",\n  \"last_sync\": \"2026-01-16T07:26:09.741Z\",\n  \"match_guids\": \"string\",\n  \"tournament_guids\": \"string\",\n  \"until\": \"2026-01-16T07:26:09.741Z\"\n}"
+          },
+          "auth": {
+            "type": "none"
+          },
+          "scripts": {
+            "pre": "",
+            "post": ""
+          }
+        },
+        {
+          "id": "763414b8-b536-44a9-a9ad-b1f75537cadc",
+          "name": "Initiate combined sync for match data with specified job GUID",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/v1/sync/combined/{job-guid}",
+          "headers": [
+            {
+              "id": "3ae5251e-743a-4816-9b71-40e2caa6d67e",
+              "key": "Content-Type",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "queryParams": [],
+          "pathParams": [
+            {
+              "id": "2c099fe9-f1ed-497b-a5a3-bbff7571dc94",
+              "key": "job-guid",
+              "value": "",
+              "description": "string *required",
+              "enabled": true
+            }
+          ],
+          "body": {
+            "type": "json",
+            "content": "{\n  \"$schema\": \"https://example.com\",\n  \"from\": \"2026-01-16T07:26:09.741Z\",\n  \"last_sync\": \"2026-01-16T07:26:09.741Z\",\n  \"match_guids\": \"string\",\n  \"tournament_guids\": \"string\",\n  \"until\": \"2026-01-16T07:26:09.741Z\"\n}"
+          },
+          "auth": {
+            "type": "none"
+          },
+          "scripts": {
+            "pre": "",
+            "post": ""
+          }
+        },
+        {
+          "id": "13041a17-3217-451c-94e2-66eb4d3a67f9",
+          "name": "Sync fixtures (generates job GUID)",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/v1/sync/fixtures",
+          "headers": [
+            {
+              "id": "917eeb4a-24d6-4935-9110-03b76ff7d7eb",
+              "key": "Content-Type",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "queryParams": [],
+          "pathParams": [],
+          "body": {
+            "type": "json",
+            "content": "{\n  \"$schema\": \"https://example.com\",\n  \"from\": \"2026-01-16T07:26:09.741Z\",\n  \"last_sync\": \"2026-01-16T07:26:09.741Z\",\n  \"match_guids\": \"string\",\n  \"tournament_guids\": \"string\",\n  \"until\": \"2026-01-16T07:26:09.741Z\"\n}"
+          },
+          "auth": {
+            "type": "none"
+          },
+          "scripts": {
+            "pre": "",
+            "post": ""
+          }
+        },
+        {
+          "id": "7dab4687-b6c0-4b9f-9208-2527cf885393",
+          "name": "Sync fixtures",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/v1/sync/fixtures/{job-guid}",
+          "headers": [
+            {
+              "id": "44d0de4c-0ed0-4c7e-950e-65650cc1a2bc",
+              "key": "Content-Type",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "queryParams": [],
+          "pathParams": [
+            {
+              "id": "68dea633-8d93-4a31-b3c5-e01f973ccaf4",
+              "key": "job-guid",
+              "value": "",
+              "description": "string *required",
+              "enabled": true
+            }
+          ],
+          "body": {
+            "type": "json",
+            "content": "{\n  \"$schema\": \"https://example.com\",\n  \"from\": \"2026-01-16T07:26:09.741Z\",\n  \"last_sync\": \"2026-01-16T07:26:09.741Z\",\n  \"match_guids\": \"string\",\n  \"tournament_guids\": \"string\",\n  \"until\": \"2026-01-16T07:26:09.741Z\"\n}"
+          },
+          "auth": {
+            "type": "none"
+          },
+          "scripts": {
+            "pre": "",
+            "post": ""
+          }
+        },
+        {
+          "id": "50c8911b-a4d8-4add-8f5b-ded09ed07653",
+          "name": "Sync lineup",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/v1/sync/lineup",
+          "headers": [
+            {
+              "id": "db0f3f06-06f3-4f7b-8967-a1ab93bbd939",
+              "key": "Content-Type",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "queryParams": [],
+          "pathParams": [],
+          "body": {
+            "type": "json",
+            "content": "{\n  \"$schema\": \"https://example.com\",\n  \"matches\": \"string\"\n}"
+          },
+          "auth": {
+            "type": "none"
+          },
+          "scripts": {
+            "pre": "",
+            "post": ""
+          }
+        },
+        {
+          "id": "083f00f2-a010-4c22-bd89-be7905dc296e",
+          "name": "Sync post match results (generates job GUID)",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/v1/sync/postmatch",
+          "headers": [
+            {
+              "id": "26a13c9a-9003-41b1-bcb7-f3be3d601507",
+              "key": "Content-Type",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "queryParams": [],
+          "pathParams": [],
+          "body": {
+            "type": "json",
+            "content": "{\n  \"$schema\": \"https://example.com\",\n  \"from\": \"2026-01-16T07:26:09.741Z\",\n  \"last_sync\": \"2026-01-16T07:26:09.741Z\",\n  \"match_guids\": \"string\",\n  \"tournament_guids\": \"string\",\n  \"until\": \"2026-01-16T07:26:09.741Z\"\n}"
+          },
+          "auth": {
+            "type": "none"
+          },
+          "scripts": {
+            "pre": "",
+            "post": ""
+          }
+        },
+        {
+          "id": "bdab8ab4-4f0b-416d-b771-071b64b78701",
+          "name": "Sync post match results",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/v1/sync/postmatch/{job-guid}",
+          "headers": [
+            {
+              "id": "cea5db65-5e33-455c-89de-d5ee4d12d917",
+              "key": "Content-Type",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "queryParams": [],
+          "pathParams": [
+            {
+              "id": "c1687697-b832-4cc1-9a9c-9483debe6111",
+              "key": "job-guid",
+              "value": "",
+              "description": "string *required",
+              "enabled": true
+            }
+          ],
+          "body": {
+            "type": "json",
+            "content": "{\n  \"$schema\": \"https://example.com\",\n  \"from\": \"2026-01-16T07:26:09.741Z\",\n  \"last_sync\": \"2026-01-16T07:26:09.741Z\",\n  \"match_guids\": \"string\",\n  \"tournament_guids\": \"string\",\n  \"until\": \"2026-01-16T07:26:09.741Z\"\n}"
+          },
+          "auth": {
+            "type": "none"
+          },
+          "scripts": {
+            "pre": "",
+            "post": ""
+          }
+        },
+        {
+          "id": "9840c5f2-725f-4a71-8a91-1e006b420ae5",
+          "name": "Sync rounds (generates job GUID)",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/v1/sync/rounds",
+          "headers": [
+            {
+              "id": "2368defd-a80a-4f79-8b46-aee0f16a7619",
+              "key": "Content-Type",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "queryParams": [],
+          "pathParams": [],
+          "body": {
+            "type": "json",
+            "content": "{\n  \"$schema\": \"https://example.com\",\n  \"competitions\": \"string\"\n}"
+          },
+          "auth": {
+            "type": "none"
+          },
+          "scripts": {
+            "pre": "",
+            "post": ""
+          }
+        },
+        {
+          "id": "dead87d2-e5f6-48a0-9197-07646e43ea97",
+          "name": "Sync rounds",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/v1/sync/rounds/{job-guid}",
+          "headers": [
+            {
+              "id": "01e49089-4849-4589-9b8d-185ae882c038",
+              "key": "Content-Type",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "queryParams": [],
+          "pathParams": [
+            {
+              "id": "37d4c4c6-ec6b-4182-994f-7e1429b0e16e",
+              "key": "job-guid",
+              "value": "",
+              "description": "string *required",
+              "enabled": true
+            }
+          ],
+          "body": {
+            "type": "json",
+            "content": "{\n  \"$schema\": \"https://example.com\",\n  \"competitions\": \"string\"\n}"
+          },
+          "auth": {
+            "type": "none"
+          },
+          "scripts": {
+            "pre": "",
+            "post": ""
+          }
+        },
+        {
+          "id": "acf2d909-cb24-4e6b-8255-b51269dfe357",
+          "name": "Sync squads (generates job GUID)",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/v1/sync/squads",
+          "headers": [
+            {
+              "id": "7b945e67-7a98-4da8-9c76-e8122ec05ed8",
+              "key": "Content-Type",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "queryParams": [],
+          "pathParams": [],
+          "body": {
+            "type": "json",
+            "content": "{\n  \"$schema\": \"https://example.com\",\n  \"competitions\": \"string\",\n  \"last_update\": \"2026-01-16T07:26:09.741Z\",\n  \"teams\": \"string\",\n  \"years_back\": 0\n}"
+          },
+          "auth": {
+            "type": "none"
+          },
+          "scripts": {
+            "pre": "",
+            "post": ""
+          }
+        },
+        {
+          "id": "7a9c10ff-ab3f-4f9c-b57c-8c3b1b0b3574",
+          "name": "Sync squads",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/v1/sync/squads/{job-guid}",
+          "headers": [
+            {
+              "id": "23df4745-2998-40a3-92ff-7b2597b82026",
+              "key": "Content-Type",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "queryParams": [],
+          "pathParams": [
+            {
+              "id": "db737261-d2aa-46bd-b845-5171421e32cc",
+              "key": "job-guid",
+              "value": "",
+              "description": "string *required",
+              "enabled": true
+            }
+          ],
+          "body": {
+            "type": "json",
+            "content": "{\n  \"$schema\": \"https://example.com\",\n  \"competitions\": \"string\",\n  \"last_update\": \"2026-01-16T07:26:09.741Z\",\n  \"teams\": \"string\",\n  \"years_back\": 0\n}"
+          },
+          "auth": {
+            "type": "none"
+          },
+          "scripts": {
+            "pre": "",
+            "post": ""
+          }
+        },
+        {
+          "id": "8b3a5eb5-c590-40fa-acf7-47290a37e9d1",
+          "name": "Sync stats",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/v1/sync/stats",
+          "headers": [
+            {
+              "id": "a08f721a-5bf6-4b7b-a742-923ec7853f52",
+              "key": "Content-Type",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "queryParams": [],
+          "pathParams": [],
+          "body": {
+            "type": "json",
+            "content": "{\n  \"$schema\": \"https://example.com\",\n  \"matches\": \"string\"\n}"
+          },
+          "auth": {
+            "type": "none"
+          },
+          "scripts": {
+            "pre": "",
+            "post": ""
+          }
+        }
+      ],
+      "folders": [],
+      "collapsed": true
+    },
+    {
+      "id": "006b1ace-b5d3-4639-a6ff-965ad1287778",
+      "name": "Venues",
+      "requests": [
+        {
+          "id": "640e4ac7-c147-4883-bd4b-c715f7d796ab",
+          "name": "Sync venues",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/v1/sync/venues",
+          "headers": [
+            {
+              "id": "d27ac9a5-7537-4dd4-bf52-b3e1c526e7a7",
+              "key": "Content-Type",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "queryParams": [],
+          "pathParams": [],
+          "body": {
+            "type": "json",
+            "content": "{\n  \"$schema\": \"https://example.com\",\n  \"last_updated_at\": \"2026-01-16T07:26:09.741Z\",\n  \"tournament_guids\": \"string\"\n}"
+          },
+          "auth": {
+            "type": "none"
+          },
+          "scripts": {
+            "pre": "",
+            "post": ""
+          }
+        },
+        {
+          "id": "dfdce415-ed11-47ba-a62c-01dd241cfc36",
+          "name": "Sync venues by job GUID",
+          "method": "POST",
+          "url": "{{baseUrl}}/api/v1/sync/venues/{job-guid}",
+          "headers": [
+            {
+              "id": "4955c0e7-00ad-4de9-80ca-94f9910e759f",
+              "key": "Content-Type",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "queryParams": [],
+          "pathParams": [
+            {
+              "id": "d16be219-7dee-4d23-b505-0a368f13329e",
+              "key": "job-guid",
+              "value": "",
+              "description": "string *required",
+              "enabled": true
+            }
+          ],
+          "body": {
+            "type": "json",
+            "content": "{\n  \"$schema\": \"https://example.com\",\n  \"last_updated_at\": \"2026-01-16T07:26:09.741Z\",\n  \"tournament_guids\": \"string\"\n}"
+          },
+          "auth": {
+            "type": "none"
+          },
+          "scripts": {
+            "pre": "",
+            "post": ""
+          }
+        }
+      ],
+      "folders": [],
+      "collapsed": true
+    }
+  ]
+}
