@@ -5,7 +5,7 @@
     "id": "88c6a64a-5879-49dd-942e-720f6b7c2313",
     "name": "TA Server API PROD",
     "createdAt": "2026-01-16T07:24:28.700Z",
-    "modifiedAt": "2026-01-18T18:05:46.916Z",
+    "modifiedAt": "2026-01-21T22:05:56.950Z",
     "workspaceId": "1768517578113-q5a45trk1",
     "collapsed": true,
     "order": 2
@@ -32824,7 +32824,8 @@
     "format": "openapi",
     "url": "https://api-new.toralarm.cc/openapi.json",
     "syncFrequencyMins": 30,
-    "lastSyncedAt": 1768759546121
+    "lastSyncedAt": 1768986508231,
+    "lastCheckedAt": 1769033156255
   },
   "requests": [],
   "folders": [

@@ -6,7 +6,7 @@
     "name": "TA User API",
     "description": "The User API is used by the TorAlarm apps to sync their settings (active teams, notifications categories etc.) to our user database",
     "createdAt": "2026-01-16T07:31:54.681Z",
-    "modifiedAt": "2026-01-18T16:48:27.339Z",
+    "modifiedAt": "2026-01-19T16:51:50.753Z",
     "workspaceId": "1768517578113-q5a45trk1",
     "collapsed": true,
     "order": 6

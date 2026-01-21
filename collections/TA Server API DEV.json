@@ -5,7 +5,7 @@
     "id": "b599a438-29a1-4290-b02e-6c5aa72966a8",
     "name": "TA Server API DEV",
     "createdAt": "2026-01-16T07:24:10.473Z",
-    "modifiedAt": "2026-01-18T18:05:46.946Z",
+    "modifiedAt": "2026-01-21T22:25:53.311Z",
     "workspaceId": "1768517578113-q5a45trk1",
     "collapsed": true,
     "order": 1
@@ -32255,74 +32255,6 @@
           ]
         }
       },
-      "/app-api/teams/base/json-set": {
-        "post": {
-          "description": "Write the JSON-Set json for all teams",
-          "operationId": "write-team-base",
-          "requestBody": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/WriteJSONInputBody"
-                }
-              }
-            },
-            "required": true
-          },
-          "responses": {
-            "204": {
-              "description": "No Content"
-            },
-            "default": {
-              "content": {
-                "application/problem+json": {
-                  "schema": {
-                    "$ref": "#/components/schemas/ErrorModel"
-                  }
-                }
-              },
-              "description": "Error"
-            }
-          },
-          "summary": "Write Team Base",
-          "tags": [
-            "Features/Screens/Teams/Base"
-          ]
-        }
-      },
-      "/app-api/teams/base/json-set/back-fill": {
-        "post": {
-          "description": "Backfill the JSON-Set json for all teams",
-          "operationId": "backfill-team-base",
-          "responses": {
-            "200": {
-              "content": {
-                "application/json": {
-                  "schema": {
-                    "format": "int64",
-                    "type": "integer"
-                  }
-                }
-              },
-              "description": "OK"
-            },
-            "default": {
-              "content": {
-                "application/problem+json": {
-                  "schema": {
-                    "$ref": "#/components/schemas/ErrorModel"
-                  }
-                }
-              },
-              "description": "Error"
-            }
-          },
-          "summary": "Backfill Team Base",
-          "tags": [
-            "Features/Screens/Teams/Base"
-          ]
-        }
-      },
       "/app-api/teams/matches/json-set": {
         "get": {
           "description": "Get the JSON-Set json for multiple teams in each supported language",
@@ -32978,6 +32910,199 @@
             "Other"
           ]
         }
+      },
+      "/app-api/competitions/base/json-set": {
+        "post": {
+          "description": "Write the JSON-Set json for specified competitions",
+          "operationId": "write-competition-base",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Write-competition-base-input"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "204": {
+              "description": "No Content"
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "Write Competition Base",
+          "tags": [
+            "Features/Screens/Competitions/Base"
+          ]
+        }
+      },
+      "/app-api/competitions/base/json-set/back-fill": {
+        "post": {
+          "description": "Backfill the JSON-Set json for all active competitions",
+          "operationId": "backfill-competition-base",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "format": "int64",
+                    "type": "integer"
+                  }
+                }
+              },
+              "description": "OK"
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "Backfill Competition Base",
+          "tags": [
+            "Features/Screens/Competitions/Base"
+          ]
+        }
+      },
+      "/app-api/competitions/{competition-id}/base": {
+        "get": {
+          "description": "Get the JSON-Set json for one competition in a specific language",
+          "operationId": "get-competition-base",
+          "parameters": [
+            {
+              "example": 123,
+              "in": "path",
+              "name": "competition-id",
+              "required": true,
+              "schema": {
+                "examples": [
+                  123
+                ],
+                "format": "int64",
+                "type": "integer"
+              }
+            },
+            {
+              "explode": false,
+              "in": "query",
+              "name": "language-id",
+              "required": true,
+              "schema": {
+                "format": "int64",
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AppAPICompetitionBase"
+                  }
+                }
+              },
+              "description": "OK"
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "Competition Base",
+          "tags": [
+            "Features/Screens/Competitions/Base"
+          ]
+        }
+      },
+      "/app-api/teams/base/json-set": {
+        "post": {
+          "description": "Write the JSON-Set json for all teams",
+          "operationId": "write-team-base",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WriteJSONInputBody"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "204": {
+              "description": "No Content"
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "Write Team Base",
+          "tags": [
+            "Features/Screens/Teams/Base"
+          ]
+        }
+      },
+      "/app-api/teams/base/json-set/back-fill": {
+        "post": {
+          "description": "Backfill the JSON-Set json for all teams",
+          "operationId": "backfill-team-base",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "format": "int64",
+                    "type": "integer"
+                  }
+                }
+              },
+              "description": "OK"
+            },
+            "default": {
+              "content": {
+                "application/problem+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorModel"
+                  }
+                }
+              },
+              "description": "Error"
+            }
+          },
+          "summary": "Backfill Team Base",
+          "tags": [
+            "Features/Screens/Teams/Base"
+          ]
+        }
       }
     }
   },
@@ -32985,8 +33110,9 @@
     "type": "url",
     "format": "openapi",
     "url": "https://api-new.toralarm.dev/openapi.json",
-    "syncFrequencyMins": 30,
-    "lastSyncedAt": 1768759546151
+    "syncFrequencyMins": 1,
+    "lastSyncedAt": 1769034352321,
+    "lastCheckedAt": 1769034352321
   },
   "requests": [],
   "folders": [
@@ -38455,6 +38581,46 @@
               "enabled": true
             }
           ],
+          "body": {
+            "type": "none",
+            "content": ""
+          },
+          "auth": {
+            "type": "none"
+          },
+          "scripts": {
+            "pre": "",
+            "post": ""
+          }
+        },
+        {
+          "id": "317c0f39-6e66-4989-ad11-fc1a30ccb4fa",
+          "name": "Write Team Base",
+          "method": "POST",
+          "url": "/app-api/teams/base/json-set",
+          "headers": [],
+          "queryParams": [],
+          "pathParams": [],
+          "body": {
+            "type": "none",
+            "content": ""
+          },
+          "auth": {
+            "type": "none"
+          },
+          "scripts": {
+            "pre": "",
+            "post": ""
+          }
+        },
+        {
+          "id": "16e76042-c3ff-4867-a458-782526422800",
+          "name": "Backfill Team Base",
+          "method": "POST",
+          "url": "/app-api/teams/base/json-set/back-fill",
+          "headers": [],
+          "queryParams": [],
+          "pathParams": [],
           "body": {
             "type": "none",
             "content": ""

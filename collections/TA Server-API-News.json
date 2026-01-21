@@ -6,7 +6,7 @@
     "name": "TA Server-API-News",
     "description": "The Server-API-News is used to process News received by the News-Parsers\n\nSchemes:\nhttps\nhttp",
     "createdAt": "2026-01-16T07:34:42.479Z",
-    "modifiedAt": "2026-01-16T22:26:00.986Z",
+    "modifiedAt": "2026-01-19T16:51:50.748Z",
     "workspaceId": "1768517578113-q5a45trk1",
     "collapsed": true,
     "order": 5

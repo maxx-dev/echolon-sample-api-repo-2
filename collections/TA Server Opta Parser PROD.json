@@ -5,7 +5,7 @@
     "id": "824e358b-4d3f-4fb1-9944-a804807c6561",
     "name": "TA Server Opta Parser PROD",
     "createdAt": "2026-01-16T07:26:34.473Z",
-    "modifiedAt": "2026-01-18T18:05:46.882Z",
+    "modifiedAt": "2026-01-21T22:05:56.957Z",
     "workspaceId": "1768517578113-q5a45trk1",
     "collapsed": true,
     "order": 4
@@ -1713,7 +1713,8 @@
     "format": "openapi",
     "url": "https://opta-new.toralarm.cc/openapi.json",
     "syncFrequencyMins": 30,
-    "lastSyncedAt": 1768759546063
+    "lastSyncedAt": 1769033156268,
+    "lastCheckedAt": 1769033156268
   },
   "requests": [],
   "folders": [
